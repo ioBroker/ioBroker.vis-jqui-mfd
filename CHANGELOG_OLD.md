@@ -1,1 +1,34 @@
 # Older changes
+## 1.0.9 (2017-10-13)
+* (bluefox) Fix iframes
+
+## 1.0.8 (2017-07-12)
+* (KNXBroker) Fix of ShutterDialog Labels
+
+## 1.0.7 (2017-05-14)
+* (bluefox/Apollon77) Fix size of lamp-off-svg
+
+## 1.0.6 (2016-11-24)
+* (bluefox) Add to all dialogs autoclose
+
+## 1.0.5 (2016-09-13)
+* (bluefox) add blind widget
+
+## 1.0.4 (2016-07-28)
+* (bluefox) fix custom 10 dialog
+
+## 1.0.3 (2016-07-25)
+* (jens-maus) removed left over debugger statement
+
+## 1.0.2 (2016-07-21)
+* (jens-maus) implemented color support for each separate state of the jqui-mfd wigets
+
+## 1.0.0 (2016-06-14)
+* (bluefox) increase default width of popup windows
+
+## 0.1.0 (2015-10-31)
+* (bluefox) change Light Dialog => to OnOff Dialog
+* (bluefox) expand auto close with timeout
+
+## 0.0.1 (2015-09-20)
+* (bluefox) initial checkin
