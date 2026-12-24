@@ -250,7 +250,7 @@ function App(): React.JSX.Element {
                                     view="view"
                                     id={`w${i}`}
                                     values={values}
-                                    rxStyle={{ width: tile.w || 76, height: tile.h || 76 }}
+                                    rxStyle={{ width: tile.w, height: tile.h }}
                                     rxData={withDefaults(Type, tile.data)}
                                 />
                                 <span style={{ fontSize: 11, textAlign: 'center', opacity: 0.8 }}>{tile.caption}</span>
