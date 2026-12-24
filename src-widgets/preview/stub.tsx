@@ -66,12 +66,15 @@ class VisRxWidgetStub extends React.Component<any, any> {
         return null;
     }
 
-    /** The widget div of vis-2: the classes the widget set in `props.className`, the size of the widget style */
+    /**
+     * The widget div of vis-2: the classes the widget set in `props.className`, the size of the widget style or, if
+     * it has none, the size the widget set in `props.style`
+     */
     render(): React.ReactNode {
         const props = {
             className: '',
             overlayClassNames: [],
-            style: {},
+            style: {} as React.CSSProperties,
             id: `rx_${this.props.id}`,
             refService: { current: null },
             widget: {},
@@ -81,7 +84,12 @@ class VisRxWidgetStub extends React.Component<any, any> {
         return (
             <div
                 className={props.className}
-                style={{ position: 'relative', overflow: 'hidden', width: style.width, height: style.height }}
+                style={{
+                    position: 'relative',
+                    overflow: 'hidden',
+                    width: style.width || props.style.width,
+                    height: style.height || props.style.height,
+                }}
             >
                 {body}
             </div>

@@ -5,8 +5,9 @@ import type { RxRenderWidgetProps, VisRxWidgetProps, VisRxWidgetState } from '@i
 import Generic from '../Generic';
 import MfdIcon from './MfdIcon';
 import MfdDialog from './MfdDialog';
+import { DEFAULT_STYLE } from './fields';
 import { getThemeColors, widgetVars, type MfdThemeColors } from './theme';
-import { autoCloseTime, isTrue, toNumber } from '../utils';
+import { autoCloseTime, isNotEmpty, isTrue, toNumber } from '../utils';
 import '../styles.css';
 
 /** Attributes every widget of the set may have */
@@ -249,8 +250,24 @@ export default abstract class MfdBase<
         return classes;
     }
 
+    /**
+     * Widgets from vis-1 may have no stored width or height, the size came from the template then. Only the missing
+     * value is filled in, and only for the rendering - nothing is written into the project.
+     */
+    private applyDefaultSize(style: React.CSSProperties): void {
+        const rxStyle = this.state.rxStyle;
+        const defaultStyle = this.getWidgetInfo().visDefaultStyle;
+        if (!isNotEmpty(rxStyle?.width) && !isNotEmpty(style.width)) {
+            style.width = defaultStyle?.width ?? DEFAULT_STYLE.width;
+        }
+        if (!isNotEmpty(rxStyle?.height) && !isNotEmpty(style.height)) {
+            style.height = defaultStyle?.height ?? DEFAULT_STYLE.height;
+        }
+    }
+
     renderWidgetBody(props: RxRenderWidgetProps): React.JSX.Element {
         super.renderWidgetBody(props);
+        this.applyDefaultSize(props.style);
 
         props.className = `${props.className || ''}${this.getButtonClasses()}`;
         const clickable = !this.props.editMode && (this.hasDialog() || this.isClickable());
